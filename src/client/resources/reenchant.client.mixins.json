@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "dev.reenchant.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "ClientPacketListenerMixin",
+    "EntityRenderDispatcherMixin",
+    "GameRendererMixin",
+    "ItemInHandRendererMixin",
+    "KeyboardHandlerMixin",
+    "MouseHandlerMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

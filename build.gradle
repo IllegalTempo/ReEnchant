@@ -1,0 +1,76 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+loom {
+    splitEnvironmentSourceSets()
+    mods {
+        reenchant {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'GeckoLib'
+                url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+            }
+        }
+        filter { includeGroup('com.geckolib') }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    clientImplementation "com.geckolib:geckolib-fabric-${project.minecraft_version}:${project.geckolib_version}"
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.12.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test { useJUnitPlatform() }
+
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'reenchant-test'
+        enableGameTests = false
+        enableClientGameTests = true
+    }
+}
+
+processResources {
+    def modVersion = project.version
+    inputs.property 'version', modVersion
+    filesMatching('fabric.mod.json') {
+        expand 'version': modVersion
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+    withSourcesJar()
+}
+
+// Keep the installed filename stable so version bumps do not create duplicate mods.
+def installLocalMod = tasks.register('installLocalMod', Copy) {
+    dependsOn tasks.named('jar')
+    mustRunAfter tasks.named('check')
+    from(tasks.named('jar').flatMap { it.archiveFile })
+    into('C:/Users/jedts/AppData/Roaming/.minecraft/mods')
+    rename { 'reenchant.jar' }
+    outputs.upToDateWhen { false }
+}
+
+tasks.named('assemble') {
+    dependsOn installLocalMod
+}

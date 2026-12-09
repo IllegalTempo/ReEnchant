@@ -1,0 +1,36 @@
+{
+  "spots": {
+    "tri":      { "label": "Tri",      "x": -68,  "y": 76, "z": -124 },
+    "equals":   { "label": "EQ",       "x": -66,  "y": 78, "z": -88 },
+    "slash":    { "label": "Slash",    "x": -113, "y": 76, "z": -69 },
+    "x":        { "label": "X",        "x": -135, "y": 77, "z": -139 },
+    "shop":     { "label": "Shop",     "x": -86,  "y": 78, "z": -129 },
+    "square":   { "label": "Square",   "x": -141, "y": 78, "z": -91 },
+    "x_cannon": { "label": "X Cannon", "x": -131, "y": 78, "z": -115 }
+  },
+  "alternatePickups": {
+    "x_cannon": [
+      { "label": "X Cannon", "x": -136, "y": 78, "z": -123 },
+      { "label": "X Cannon", "x": -134, "y": 78, "z": -129 }
+    ]
+  },
+  "dropOffs": {
+    "tri":      { "label": "Tri",      "x": -94,  "y": 78, "z": -106, "color": "#FFFF24" },
+    "equals":   { "label": "EQ",       "x": -98,  "y": 78, "z": -99,  "color": "#9700E0" },
+    "slash":    { "label": "Slash",    "x": -106, "y": 78, "z": -99,  "color": "#20D000" },
+    "x":        { "label": "X",        "x": -106, "y": 78, "z": -112, "color": "#FF1616" },
+    "shop":     { "label": "Shop",     "x": -98,  "y": 78, "z": -112, "color": "#FFFFFF" },
+    "x_cannon": { "label": "X Cannon", "x": -110, "y": 78, "z": -106, "color": "#FFFFFF" }
+  },
+  "preSpots": ["tri", "equals", "slash", "x"],
+  "secondSupply": {
+    "default":  { "tri": "shop",     "equals": "square", "slash": "square",   "x": "x_cannon" },
+    "tri":      { "tri": "shop",     "equals": "square", "slash": "square",   "x": "x_cannon" },
+    "equals":   { "tri": "square",   "equals": "shop",   "slash": "square",   "x": "x_cannon" },
+    "slash":    { "tri": "square",   "equals": "square", "slash": "shop",     "x": "x_cannon" },
+    "x":        { "tri": "x_cannon", "equals": "square", "slash": "square",   "x": "shop" },
+    "x_cannon": { "tri": "shop",     "equals": "shop",   "slash": "square",   "x": "square" },
+    "square":   { "tri": "shop",     "equals": "shop",   "slash": "x_cannon", "x": "x_cannon" },
+    "shop":     { "tri": "x_cannon", "equals": "square", "slash": "square",   "x": "x_cannon" }
+  }
+}

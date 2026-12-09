@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "reenchant",
+  "version": "${version}",
+  "name": "ReEnchant",
+  "description": "A client-side visual mod for Hypixel SkyBlock.",
+  "environment": "client",
+  "mixins": [{ "config": "reenchant.client.mixins.json", "environment": "client" }],
+  "entrypoints": {
+    "client": ["dev.reenchant.client.ReEnchantClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*",
+    "geckolib": ">=5.5.5 <5.6"
+  }
+}
